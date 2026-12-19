@@ -19,7 +19,7 @@ pub struct AppState {
     pub db_path: PathBuf,
     /// 导入的 EPUB 副本目录（`<app_data_dir>/books`）。
     pub books_dir: PathBuf,
-    /// 多语言免费划词翻译编排器（Google/Bing/MyMemory + 可选 LibreTranslate + 免费词典）。
+    /// 多语言免费划词翻译编排器（Bing 中国/Google/Bing/MyMemory + 可选 LibreTranslate + 免费词典）。
     pub translator: Arc<translator::Translator>,
 }
 

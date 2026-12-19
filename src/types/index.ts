@@ -158,7 +158,7 @@ export interface TranslateResult {
   detectedLang: string;      // "en" | "ja" | "zh-CN" | "auto" ...
   targetLang: string;
   translated: string;
-  provider: string;          // "google" | "bing" | "mymemory" | "libre" | "dictionary"
+  provider: string;          // "bingcn" | "google" | "bing" | "mymemory" | "libre" | "dictionary"
   cached: boolean;
   /**
    * 是否按「单词卡片」展示：后端查词分流命中（英文单词 / 短语）时为 true，整句翻译与画笔模式为 false。
@@ -179,8 +179,8 @@ export interface LanguageOption {
   nativeName: string;        // 母语名，如 "English"
 }
 
-/** 翻译引擎偏好（Google / Bing / 备用） */
-export type TranslateProviderChoice = "google" | "bing" | "fallback";
+/** 翻译引擎偏好（自动 / Bing 中国 / Google / Bing / 备用） */
+export type TranslateProviderChoice = "auto" | "bingcn" | "google" | "bing" | "fallback";
 
 /** 选区矩形（宿主窗口客户区坐标 px） */
 export interface SelectionRect {

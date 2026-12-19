@@ -232,10 +232,10 @@ pub fn set_setting(state: State<'_, AppState>, key: String, value: String) -> Ap
     state.db.set_setting(&key, &value)
 }
 
-/// 划词翻译：优先读取本地缓存；未命中时按多语言免费翻译源链路请求（Google → Bing → MyMemory，
-/// 可附 LibreTranslate），英文单词/短语并行查询免费词典。
+/// 划词翻译：优先读取本地缓存；未命中时按多语言免费翻译源链路请求（国内优先 Bing 中国 →
+/// Google → Bing → MyMemory，可附 LibreTranslate），英文单词/短语并行查询免费词典。
 ///
-/// `preferred_provider` 为前端选择的偏好源（`google`/`bing`/`mymemory`/`libre`/`fallback`，
+/// `preferred_provider` 为前端选择的偏好源（`bingcn`/`google`/`bing`/`mymemory`/`libre`/`fallback`，
 /// 空或 `auto` 表示自动）；`libre_translate_url` 设置非空时才启用自建 LibreTranslate 实例。
 #[tauri::command]
 pub async fn translate_text(

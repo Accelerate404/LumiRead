@@ -38,7 +38,7 @@ export interface ReaderSettings {
   paragraphSpacing: number;
   /** 划词翻译目标语言（BCP-47 风格代码，如 zh-CN / en / ja） */
   translateTargetLang: string;
-  /** 划词翻译引擎偏好：Google / Bing / 备用 */
+  /** 划词翻译引擎偏好：自动 / Bing 中国 / Google / Bing / 备用 */
   translateProvider: TranslateProviderChoice;
 }
 
@@ -55,7 +55,8 @@ export const READER_DEFAULTS: Omit<ReaderSettings, "theme"> = {
   pageMargin: 48,
   paragraphSpacing: 0.7,
   translateTargetLang: "zh-CN",
-  translateProvider: "google",
+  // 默认「自动」：后端 auto 链国内优先（Bing 中国排最前），中国大陆开箱即用。
+  translateProvider: "auto",
 };
 
 export const FONT_SIZE_RANGE = { min: 14, max: 28 } as const;
@@ -64,7 +65,13 @@ export const PAGE_MARGIN_RANGE = { min: 16, max: 96 } as const;
 export const PARAGRAPH_SPACING_RANGE = { min: 0, max: 2 } as const;
 
 /** 翻译引擎偏好的合法取值（用于合并旧版 localStorage 数据时校验）。 */
-const TRANSLATE_PROVIDERS: readonly TranslateProviderChoice[] = ["google", "bing", "fallback"];
+const TRANSLATE_PROVIDERS: readonly TranslateProviderChoice[] = [
+  "auto",
+  "bingcn",
+  "google",
+  "bing",
+  "fallback",
+];
 
 function isTranslateProviderChoice(value: unknown): value is TranslateProviderChoice {
   return typeof value === "string" && (TRANSLATE_PROVIDERS as readonly string[]).includes(value);

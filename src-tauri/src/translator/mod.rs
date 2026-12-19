@@ -1,14 +1,15 @@
 //! 多语言免费划词翻译层。
 //!
 //! 设计原则：
-//! - 只使用免费、无需付费账号/API Key 的翻译与词典接口（Google 免费端点、Bing/Edge、
-//!   MyMemory、可选的 LibreTranslate 自建实例、Free Dictionary API），**不接入任何 LLM**。
+//! - 只使用免费、无需付费账号/API Key 的翻译与词典接口（Bing 中国网页端点、Google 免费端点、
+//!   Bing/Edge、MyMemory、可选的 LibreTranslate 自建实例、Free Dictionary API），**不接入任何 LLM**。
 //! - 网络调用与响应解析分离：各 provider 的 `parse_xxx_response` 为纯函数，单测全部离线。
 //! - 翻译链路按请求桶排序，失败自动降级到下一个源；某源失败后冷却 45 秒再重试。
 //! - 英文单词/短语额外并行查询免费词典，翻译源全部不可用时仍返回词典释义。
 //! - 结果写入 SQLite `translation_cache` 表，重复划词零网络请求。
 
 pub mod bing;
+pub mod bingcn;
 pub mod dictionary;
 pub mod google;
 pub mod http;
@@ -49,7 +50,7 @@ pub struct TranslateResult {
     pub target_lang: String,
     /// 译文；仅词典兜底模式下为 `""`。
     pub translated: String,
-    /// 实际使用的翻译源：`google` | `bing` | `mymemory` | `libre` | `dictionary`。
+    /// 实际使用的翻译源：`bingcn` | `google` | `bing` | `mymemory` | `libre` | `dictionary`。
     pub provider: String,
     /// 是否命中本地缓存。
     pub cached: bool,
@@ -110,7 +111,7 @@ pub struct DictionaryEntry {
     pub examples: Vec<String>,
 }
 
-/// 翻译源统一接口：`id` 为 `google` | `bing` | `mymemory` | `libre`。
+/// 翻译源统一接口：`id` 为 `bingcn` | `google` | `bing` | `mymemory` | `libre`。
 #[async_trait]
 pub trait TranslateProvider: Send + Sync {
     /// 翻译源标识（固定为静态字符串，用于冷却表与展示名映射）。
@@ -136,7 +137,7 @@ pub struct TranslateInput {
     pub normalized: String,
     /// 目标语言代码（原样回填到结果）。
     pub target_lang: String,
-    /// 用户偏好的翻译源（`google`/`bing`/`mymemory`/`libre`/`fallback`，其余视为 `auto`）。
+    /// 用户偏好的翻译源（`bingcn`/`google`/`bing`/`mymemory`/`libre`/`fallback`，其余视为 `auto`）。
     pub preferred: Option<String>,
     /// 用户配置的 LibreTranslate 实例地址（非空时才加入链路）。
     pub libre_url: Option<String>,
@@ -144,13 +145,14 @@ pub struct TranslateInput {
 
 /// 请求桶：把用户偏好映射为固定的缓存键/链路排序标签。
 ///
-/// `google`/`bing`/`mymemory`/`libre`/`fallback` 各自保留；其余（含 `None`、空串、`auto`）
+/// `bingcn`/`google`/`bing`/`mymemory`/`libre`/`fallback` 各自保留；其余（含 `None`、空串、`auto`）
 /// 一律归为 `auto`。缓存键使用这个桶字符串而不是实际命中的 provider，降级后的结果也能复用。
 pub fn provider_bucket(preferred: Option<&str>) -> &'static str {
     match preferred
         .map(|value| value.trim().to_ascii_lowercase())
         .as_deref()
     {
+        Some("bingcn") => "bingcn",
         Some("google") => "google",
         Some("bing") => "bing",
         Some("mymemory") => "mymemory",
@@ -163,6 +165,7 @@ pub fn provider_bucket(preferred: Option<&str>) -> &'static str {
 /// provider id → 面向用户的展示名。
 pub fn provider_display_name(id: &str) -> String {
     match id {
+        "bingcn" => "Bing 中国".to_string(),
         "google" => "Google".to_string(),
         "bing" => "Bing".to_string(),
         "mymemory" => "MyMemory".to_string(),
@@ -175,14 +178,17 @@ pub fn provider_display_name(id: &str) -> String {
 /// 按请求桶生成翻译源的优先级顺序。
 fn chain_order(bucket: &str) -> &'static [&'static str] {
     match bucket {
-        "bing" => &["bing", "google", "mymemory", "libre"],
-        "mymemory" => &["mymemory", "google", "bing", "libre"],
-        "libre" => &["libre", "google", "bing", "mymemory"],
-        // UI 的「备用」：默认优先 MyMemory（实测可用），再 LibreTranslate、Google、Bing；
+        // 显式国内源：Bing 中国第一，其后 MyMemory（国内可达）→ Google → Bing → Libre。
+        "bingcn" => &["bingcn", "mymemory", "google", "bing", "libre"],
+        "google" => &["google", "bingcn", "bing", "mymemory", "libre"],
+        "bing" => &["bing", "bingcn", "google", "mymemory", "libre"],
+        "mymemory" => &["mymemory", "bingcn", "google", "bing", "libre"],
+        "libre" => &["libre", "bingcn", "google", "bing", "mymemory"],
+        // UI 的「备用」：国内优先 Bing 中国，再 MyMemory、LibreTranslate、Google、Bing；
         // 当链路中存在 LibreTranslate provider 时，`build_chain` 会把 libre 提到最前。
-        "fallback" => &["mymemory", "libre", "google", "bing"],
-        // auto / google 共用默认顺序：Google → Bing → MyMemory → LibreTranslate。
-        _ => &["google", "bing", "mymemory", "libre"],
+        "fallback" => &["bingcn", "mymemory", "libre", "google", "bing"],
+        // auto / 未知：国内开箱即用，Bing 中国排最前，其后保持 Google → Bing → MyMemory → Libre。
+        _ => &["bingcn", "google", "bing", "mymemory", "libre"],
     }
 }
 
@@ -207,10 +213,11 @@ pub struct Translator {
 }
 
 impl Translator {
-    /// 构造生产用编排器：共享 HTTP 客户端 + Google/Bing/MyMemory + 免费词典（不联网）。
+    /// 构造生产用编排器：共享 HTTP 客户端 + Bing 中国/Google/Bing/MyMemory + 免费词典（不联网）。
     pub fn production() -> AppResult<Self> {
         let client = http::build_client()?;
         let providers: Vec<Arc<dyn TranslateProvider>> = vec![
+            Arc::new(bingcn::BingCnProvider::new(client.clone())),
             Arc::new(google::GoogleProvider::new(client.clone())),
             Arc::new(bing::BingProvider::new(client.clone())),
             Arc::new(mymemory::MyMemoryProvider::new(client.clone())),
@@ -334,7 +341,7 @@ impl Translator {
         let bucket = provider_bucket(preferred);
         // 只有显式指定了某个具体翻译源时才在冷却期仍然重试它。
         let explicit_preferred: Option<&'static str> = match bucket {
-            "google" | "bing" | "mymemory" | "libre" => Some(bucket),
+            "bingcn" | "google" | "bing" | "mymemory" | "libre" => Some(bucket),
             _ => None,
         };
         let chain = self.build_chain(bucket, libre_url);
@@ -444,8 +451,8 @@ impl Translator {
         }
 
         // fallback 桶：链路中存在 LibreTranslate（用户配置了 URL 或注入了 mock）时优先使用；
-        // 否则保持 MyMemory 第一。
-        const FALLBACK_WITH_LIBRE: &[&str] = &["libre", "mymemory", "google", "bing"];
+        // 否则保持 Bing 中国第一（国内优先）。
+        const FALLBACK_WITH_LIBRE: &[&str] = &["libre", "bingcn", "mymemory", "google", "bing"];
         let priority: &[&str] =
             if bucket == "fallback" && base.iter().any(|provider| provider.id() == "libre") {
                 FALLBACK_WITH_LIBRE
@@ -837,6 +844,8 @@ mod tests {
         assert_eq!(provider_bucket(Some("")), "auto");
         assert_eq!(provider_bucket(Some("   ")), "auto");
         assert_eq!(provider_bucket(Some("auto")), "auto");
+        assert_eq!(provider_bucket(Some("bingcn")), "bingcn");
+        assert_eq!(provider_bucket(Some(" BingCN ")), "bingcn");
         assert_eq!(provider_bucket(Some(" Google ")), "google");
         assert_eq!(provider_bucket(Some("BING")), "bing");
         assert_eq!(provider_bucket(Some("mymemory")), "mymemory");
@@ -847,6 +856,7 @@ mod tests {
 
     #[test]
     fn provider_display_name_maps_ids() {
+        assert_eq!(provider_display_name("bingcn"), "Bing 中国");
         assert_eq!(provider_display_name("google"), "Google");
         assert_eq!(provider_display_name("bing"), "Bing");
         assert_eq!(provider_display_name("mymemory"), "MyMemory");
@@ -859,31 +869,35 @@ mod tests {
     fn chain_order_prefers_bucket_provider() {
         assert_eq!(
             chain_order("auto"),
-            &["google", "bing", "mymemory", "libre"][..]
+            &["bingcn", "google", "bing", "mymemory", "libre"][..]
         );
         assert_eq!(
             chain_order("google"),
-            &["google", "bing", "mymemory", "libre"][..]
+            &["google", "bingcn", "bing", "mymemory", "libre"][..]
+        );
+        assert_eq!(
+            chain_order("bingcn"),
+            &["bingcn", "mymemory", "google", "bing", "libre"][..]
         );
         assert_eq!(
             chain_order("bing"),
-            &["bing", "google", "mymemory", "libre"][..]
+            &["bing", "bingcn", "google", "mymemory", "libre"][..]
         );
         assert_eq!(
             chain_order("mymemory"),
-            &["mymemory", "google", "bing", "libre"][..]
+            &["mymemory", "bingcn", "google", "bing", "libre"][..]
         );
         assert_eq!(
             chain_order("libre"),
-            &["libre", "google", "bing", "mymemory"][..]
+            &["libre", "bingcn", "google", "bing", "mymemory"][..]
         );
         assert_eq!(
             chain_order("fallback"),
-            &["mymemory", "libre", "google", "bing"][..]
+            &["bingcn", "mymemory", "libre", "google", "bing"][..]
         );
         assert_eq!(
             chain_order("unknown"),
-            &["google", "bing", "mymemory", "libre"][..]
+            &["bingcn", "google", "bing", "mymemory", "libre"][..]
         );
     }
 
@@ -961,11 +975,89 @@ mod tests {
         let ids: Vec<&'static str> = translator.providers.iter().map(|p| p.id()).collect();
         assert_eq!(
             ids,
-            vec!["google", "bing", "mymemory"],
-            "生产链路顺序应为 google、bing、mymemory"
+            vec!["bingcn", "google", "bing", "mymemory"],
+            "生产链路应注册 bingcn、google、bing、mymemory"
         );
         let cooldowns = translator.failed_until.lock().expect("冷却表锁应正常");
         assert!(cooldowns.is_empty(), "新构造的编排器不应有冷却记录");
+    }
+
+    #[test]
+    fn build_chain_puts_bingcn_first_for_auto_and_bingcn_buckets() {
+        let bingcn = Arc::new(MockProvider::ok("bingcn"));
+        let google = Arc::new(MockProvider::ok("google"));
+        let bing = Arc::new(MockProvider::ok("bing"));
+        let mymemory = Arc::new(MockProvider::ok("mymemory"));
+        let translator = build_translator(
+            &[
+                Arc::clone(&google),
+                Arc::clone(&bing),
+                Arc::clone(&mymemory),
+                Arc::clone(&bingcn),
+            ],
+            Arc::new(MockDictionary::missing()),
+        );
+        let ids = |chain: Vec<Arc<dyn TranslateProvider>>| -> Vec<&'static str> {
+            chain.iter().map(|provider| provider.id()).collect()
+        };
+        // auto：国内源排最前。
+        assert_eq!(
+            ids(translator.build_chain("auto", None)),
+            vec!["bingcn", "google", "bing", "mymemory"]
+        );
+        // 显式 bingcn 桶：bingcn → mymemory → google → bing。
+        assert_eq!(
+            ids(translator.build_chain("bingcn", None)),
+            vec!["bingcn", "mymemory", "google", "bing"]
+        );
+        // 显式 google 桶仍把 google 放最前，bingcn 作为次选。
+        assert_eq!(
+            ids(translator.build_chain("google", None)),
+            vec!["google", "bingcn", "bing", "mymemory"]
+        );
+        // fallback（无 libre）：bingcn 第一。
+        assert_eq!(
+            ids(translator.build_chain("fallback", None)),
+            vec!["bingcn", "mymemory", "google", "bing"]
+        );
+    }
+
+    #[tokio::test]
+    async fn auto_request_uses_bingcn_first_when_registered() {
+        let bingcn = Arc::new(MockProvider::ok("bingcn"));
+        let google = Arc::new(MockProvider::ok("google"));
+        let translator = build_translator(
+            &[Arc::clone(&google), Arc::clone(&bingcn)],
+            Arc::new(MockDictionary::missing()),
+        );
+        let result = translator
+            .translate(make_input(LONG_SENTENCE, "zh-CN", None))
+            .await
+            .expect("auto 应翻译成功");
+        assert_eq!(result.provider, "bingcn", "auto 链应优先命中国内源 bingcn");
+        assert_eq!(bingcn.calls(), 1);
+        assert_eq!(google.calls(), 0, "bingcn 成功时不应再调用 google");
+        assert_eq!(result.notice, None);
+    }
+
+    #[tokio::test]
+    async fn bingcn_failure_falls_back_with_display_name_notice() {
+        let bingcn = Arc::new(MockProvider::fail("bingcn"));
+        let mymemory = Arc::new(MockProvider::ok("mymemory"));
+        let translator = build_translator(
+            &[Arc::clone(&bingcn), Arc::clone(&mymemory)],
+            Arc::new(MockDictionary::missing()),
+        );
+        let result = translator
+            .translate(make_input(LONG_SENTENCE, "zh-CN", Some("bingcn")))
+            .await
+            .expect("bingcn 失败后应降级到 mymemory");
+        assert_eq!(result.provider, "mymemory");
+        assert_eq!(
+            result.notice.as_deref(),
+            Some("Bing 中国 暂不可用，已切换至 MyMemory"),
+            "降级提示应含国内源展示名「Bing 中国」"
+        );
     }
 
     // ------------------------------ 编排：降级 / 全失败 / 冷却 ------------------------------

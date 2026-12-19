@@ -6,7 +6,7 @@ export interface ProviderSwitchProps {
   onChange: (value: TranslateProviderChoice) => void;
 }
 
-/** 翻译引擎单选（Google / Bing / 备用），小号分段胶囊。 */
+/** 翻译引擎单选（自动 / Bing 中国 / Google / Bing / 备用），小号分段胶囊。 */
 export function ProviderSwitch({ value, onChange }: ProviderSwitchProps) {
   return (
     <div

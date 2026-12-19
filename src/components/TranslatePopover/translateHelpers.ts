@@ -45,12 +45,22 @@ export interface ProviderOption {
 
 /** 引擎分段控件选项（与 settingsStore.translateProvider 对应）。 */
 export const PROVIDER_OPTIONS: readonly ProviderOption[] = [
+  {
+    value: "auto",
+    label: "自动",
+    title: "自动（国内优先：Bing 中国 → Google → Bing → MyMemory）",
+  },
+  {
+    value: "bingcn",
+    label: "Bing 中国",
+    title: "Bing 中国翻译（国内可直连，无需翻墙 / API Key）",
+  },
   { value: "google", label: "Google", title: "使用 Google 翻译" },
-  { value: "bing", label: "Bing", title: "使用 Bing 翻译" },
+  { value: "bing", label: "Bing", title: "使用 Bing 翻译（Edge 国际接口）" },
   {
     value: "fallback",
     label: "备用",
-    title: "备用（优先 MyMemory / LibreTranslate，再回退 Google / Bing）",
+    title: "备用（优先 Bing 中国 / MyMemory / LibreTranslate，再回退 Google / Bing）",
   },
 ];
 
@@ -86,6 +96,8 @@ export function requestTranslation(
 /** 后端 provider 字段 → 展示名。 */
 export function providerLabel(provider: string): string {
   switch (provider) {
+    case "bingcn":
+      return "Bing 中国";
     case "google":
       return "Google";
     case "bing":
