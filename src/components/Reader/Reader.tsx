@@ -85,6 +85,8 @@ export function Reader({ book }: ReaderProps) {
   /** 供稳定回调读取的最新高亮集合。 */
   const highlightsRef = useRef<Highlight[]>([]);
   highlightsRef.current = highlights;
+  /** 高亮卡片延迟开启计时器：让双击产生的选区（翻译气泡）优先，避免两卡重叠。 */
+  const highlightOpenTimer = useRef<number | null>(null);
 
   const canvasRef = useRef<ChapterCanvasHandle>(null);
   const { visible: chromeVisible, poke, hide: hideChrome, toggle: toggleChrome } = useImmersiveChrome(
@@ -96,6 +98,14 @@ export function Reader({ book }: ReaderProps) {
   /** 接收 iframe 内划词选区变化（仅更新状态，不做其他副作用）。 */
   const handleSelection = useCallback((next: TextSelection | null) => {
     setSelection(next);
+    // 翻译气泡与高亮卡片互斥：出现选区时取消待开的高亮卡片并关闭已开的卡片。
+    if (next) {
+      if (highlightOpenTimer.current !== null) {
+        window.clearTimeout(highlightOpenTimer.current);
+        highlightOpenTimer.current = null;
+      }
+      setActiveHighlight(null);
+    }
   }, []);
 
   /** 关闭划词气泡并清空 iframe 内选区，避免旧选区再次触发通知。 */
@@ -190,8 +200,27 @@ export function Reader({ book }: ReaderProps) {
   const handleHighlightClick = useCallback(
     (id: string, rect: SelectionRect) => {
       const found = highlightsRef.current.find((h) => h.id === id);
-      if (found) {
+      if (!found) {
+        return;
+      }
+      // 与划词气泡互斥：先收起气泡；延迟开卡片，使双击高亮内单词时选区（翻译）优先。
+      setSelection(null);
+      if (highlightOpenTimer.current !== null) {
+        window.clearTimeout(highlightOpenTimer.current);
+      }
+      highlightOpenTimer.current = window.setTimeout(() => {
+        highlightOpenTimer.current = null;
         setActiveHighlight({ highlight: found, rect });
+      }, 220);
+    },
+    [],
+  );
+
+  // 卸载时清理高亮卡片延迟计时器。
+  useEffect(
+    () => () => {
+      if (highlightOpenTimer.current !== null) {
+        window.clearTimeout(highlightOpenTimer.current);
       }
     },
     [],
