@@ -1,0 +1,49 @@
+[package]
+name = "lumiread"
+version = "0.1.0"
+description = "LumiRead — 轻量级双语 EPUB 精读器"
+authors = ["LumiRead"]
+edition = "2021"
+
+[lib]
+name = "lumiread_lib"
+crate-type = ["lib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+quick-xml = "0.42"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+sha2 = "0.11"
+rusqlite = { version = "0.44", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+urlencoding = "2"
+tauri-plugin-dialog = "2.9"
+# 翻译层异步 trait（TranslateProvider / DictionaryLookup）所需的轻量宏 crate
+async-trait = "0.1"
+
+# Release 体积优化：fat LTO + 面向体积优化 + 剥离符号 + 单 codegen unit。
+# panic = "abort" 去掉 unwind 表进一步减体积（项目无 catch_unwind 用法，安全；
+# 测试走 test profile，不受影响）。
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
+codegen-units = 1
+panic = "abort"
+
+# Windows 下 MSVC cl.exe 在“C 源文件路径含正斜杠 + /Z7 + /Brepro”时会报 D8050
+# （cc-rs 编译 ring、libsqlite3-sys 等含 C 代码的依赖时触发）。
+# 关闭依赖包的调试信息即可规避；不会影响 LumiRead 自身代码的调试符号。
+[profile.dev.package."*"]
+debug = false
+
+[profile.test.package."*"]
+debug = false

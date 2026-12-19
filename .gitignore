@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local env & caches
+*.local
+.vite/
+
+# Setup scratch (logs, temporary generators)
+.setup/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Rust
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Tauri bundler tooling downloads (WiX for MSI packaging)
+src-tauri/WixTools/
+
+# Stray installer artifacts (regular builds live in src-tauri/target/)
+*.msi
+*.exe
+*.AppImage
+*.dmg
+
+# Test coverage
+coverage/

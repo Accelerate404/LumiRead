@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   LumiRead · Editorial Theme Tokens
+   4 套经过对比度校准的阅读主题，全部由 CSS Variables 驱动。
+   ========================================================================== */
+
+:root,
+[data-theme="paper"] {
+  --bg: #faf9f5;
+  --bg-elevated: #ffffff;
+  --surface: rgba(31, 35, 40, 0.035);
+  --surface-strong: rgba(31, 35, 40, 0.065);
+  --ink: #1f2328;
+  --muted: #656d76;
+  --faint: #8c949e;
+  --line: rgba(31, 35, 40, 0.1);
+  --line-strong: rgba(31, 35, 40, 0.18);
+  --accent: #a3472b;
+  --accent-soft: rgba(163, 71, 43, 0.1);
+  --selection: rgba(163, 71, 43, 0.18);
+  --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.05);
+  --shadow-md: 0 4px 16px rgba(31, 35, 40, 0.07);
+  --shadow-lg: 0 14px 44px rgba(31, 35, 40, 0.12);
+  color-scheme: light;
+}
+
+[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --bg-elevated: #fbf5e6;
+  --surface: rgba(59, 49, 38, 0.04);
+  --surface-strong: rgba(59, 49, 38, 0.075);
+  --ink: #3b3126;
+  --muted: #7a6a58;
+  --faint: #9b8a75;
+  --line: rgba(59, 49, 38, 0.12);
+  --line-strong: rgba(59, 49, 38, 0.22);
+  --accent: #9c4a2b;
+  --accent-soft: rgba(156, 74, 43, 0.11);
+  --selection: rgba(156, 74, 43, 0.2);
+  --shadow-sm: 0 1px 2px rgba(59, 49, 38, 0.06);
+  --shadow-md: 0 4px 16px rgba(59, 49, 38, 0.09);
+  --shadow-lg: 0 14px 44px rgba(59, 49, 38, 0.15);
+  color-scheme: light;
+}
+
+[data-theme="sage"] {
+  --bg: #e9f0ea;
+  --bg-elevated: #f4f8f4;
+  --surface: rgba(34, 48, 38, 0.04);
+  --surface-strong: rgba(34, 48, 38, 0.07);
+  --ink: #223026;
+  --muted: #5b6e60;
+  --faint: #7f9183;
+  --line: rgba(34, 48, 38, 0.11);
+  --line-strong: rgba(34, 48, 38, 0.2);
+  --accent: #3f5d4b;
+  --accent-soft: rgba(63, 93, 75, 0.11);
+  --selection: rgba(63, 93, 75, 0.2);
+  --shadow-sm: 0 1px 2px rgba(34, 48, 38, 0.06);
+  --shadow-md: 0 4px 16px rgba(34, 48, 38, 0.09);
+  --shadow-lg: 0 14px 44px rgba(34, 48, 38, 0.14);
+  color-scheme: light;
+}
+
+[data-theme="ink"] {
+  --bg: #141619;
+  --bg-elevated: #1b1e22;
+  --surface: rgba(216, 220, 226, 0.05);
+  --surface-strong: rgba(216, 220, 226, 0.09);
+  --ink: #d8dce2;
+  --muted: #828a96;
+  --faint: #5e6672;
+  --line: rgba(216, 220, 226, 0.1);
+  --line-strong: rgba(216, 220, 226, 0.19);
+  --accent: #c98a5e;
+  --accent-soft: rgba(201, 138, 94, 0.13);
+  --selection: rgba(201, 138, 94, 0.24);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 14px 44px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Motion Tokens · 全站统一动效
+   Editorial 缓动曲线与 lr-popover-enter 同源；所有 transition-* 工具类
+   默认走 --default-transition-timing-function，无需逐处修改即获得统一曲线。
+   ========================================================================== */
+
+@theme {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+  /** 沉浸 chrome（工具栏 + 进度条）淡入淡出时长 */
+  --duration-chrome: 260ms;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: "Inter", "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Georgia", "Songti SC", "SimSun",
+    "Noto Serif CJK SC", serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color var(--duration-chrome) var(--ease-in-out),
+      color var(--duration-chrome) var(--ease-in-out);
+  }
+
+  ::selection {
+    background: var(--selection);
+  }
+
+  button {
+    cursor: default;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+    background-color: var(--line-strong);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--faint);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ==========================================================================
+   TranslatePopover · 划词翻译悬浮窗入场动画
+   定位由 floating-ui 通过 left / top 写入，动画只使用 transform / opacity。
+   ========================================================================== */
+
+@keyframes lr-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lr-popover-enter {
+  animation: lr-popover-in 180ms var(--ease-out) both;
+}
+
+/* 沉浸 chrome：顶部工具栏与底部进度条共用同一淡入淡出（opacity + 轻微位移）。 */
+.lr-chrome {
+  transition:
+    opacity var(--duration-chrome) var(--ease-out),
+    transform var(--duration-chrome) var(--ease-out);
+}
+
+/* 居中模态（快捷键帮助）入场：轻微上浮 + 缩放，与悬浮窗同一曲线。 */
+@keyframes lr-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lr-modal-enter {
+  animation: lr-modal-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes lr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lr-fade-enter {
+  animation: lr-fade-in var(--duration-base) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-popover-enter,
+  .lr-modal-enter,
+  .lr-fade-enter {
+    animation: none;
+  }
+  .lr-chrome {
+    transition-duration: 1ms;
+  }
+}

@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows (NSIS + MSI)
+            platform: windows-latest
+            rust_targets: x86_64-pc-windows-msvc
+            args: --bundles nsis,msi
+          - name: macOS (universal)
+            platform: macos-latest
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            args: --target universal-apple-darwin
+          # ubuntu-22.04 keeps the AppImage glibc baseline low so it also runs
+          # on older distributions.
+          - name: Linux (AppImage)
+            platform: ubuntu-22.04
+            rust_targets: x86_64-unknown-linux-gnu
+            args: --bundles appimage
+    runs-on: ${{ matrix.platform }}
+    env:
+      # `npm run tauri` goes through scripts/tauri-run.mjs, which on Windows
+      # relocates CARGO_TARGET_DIR to %LOCALAPPDATA% when unset (a workaround
+      # for low-integrity sandbox workspaces). GitHub-hosted runners do not
+      # need it: pin the default target dir so the build output, rust-cache
+      # and tauri-action artifact discovery all agree.
+      CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Tauri system dependencies (Linux)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            xdg-utils
+
+      # All matrix jobs upload to the same tag: tauri-action creates the draft
+      # release on first upload and appends each platform's bundles afterwards.
+      - name: Build Tauri app and upload to draft release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: "LumiRead ${{ github.ref_name }}"
+          releaseBody: |
+            A lightweight, cross-platform bilingual EPUB reader for deep reading.
+            轻量跨平台 EPUB 双语精读器：免费翻译、离线优先、无 LLM API。
+
+            Download the installer for your platform below. / 请在下方下载对应平台的安装包。
+            Note: builds are unsigned; Windows SmartScreen / macOS Gatekeeper may warn on first launch.
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
