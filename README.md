@@ -45,6 +45,14 @@ database.
 The project is at **v0.1.0**. The four core milestones (EPUB engine, reader,
 translation layer, highlights & notebook) are complete — see the [roadmap](#roadmap).
 
+> **📌 A note on scope.** LumiRead implements only the **basic, core features** —
+> think of it as a clean starting point rather than a finished, full-featured
+> product. **If you need anything beyond what is here, you are encouraged to modify
+> and extend the project yourself with the help of AI.** The codebase is small,
+> modular and documented (see [SPEC.md](SPEC.md) and the engineering notes below),
+> so it is well suited to being adapted by you and your AI assistant to fit your own
+> needs. Contributions and forks are welcome.
+
 ## Features
 
 - **EPUB-only focus** — EPUB 2 / EPUB 3 parsed in pure Rust (`zip` + `quick-xml`),
