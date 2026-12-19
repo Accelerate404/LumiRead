@@ -50,9 +50,10 @@ translation layer, highlights & notebook) are complete — see the [roadmap](#ro
 - **EPUB-only focus** — EPUB 2 / EPUB 3 parsed in pure Rust (`zip` + `quick-xml`),
   streamed on demand. Books are never unpacked to disk; no PDF/MOBI scope creep.
 - **Select-to-translate** — drag over a word or a sentence. Free public endpoints
-  (Google, Bing/Edge, MyMemory, optional self-hosted LibreTranslate) with automatic
-  fallback and clear notices. Word lookups add phonetics, pronunciation audio,
-  part-of-speech definitions and examples from the Free Dictionary API.
+  (**Bing China** first for mainland-China connectivity, then Google, Bing/Edge,
+  MyMemory, optional self-hosted LibreTranslate) with automatic fallback and clear
+  notices. Word lookups add phonetics, pronunciation audio, part-of-speech
+  definitions and examples from the Free Dictionary API.
 - **30 target languages** with source-language auto-detection (including Latin-script
   languages such as French, German, Spanish and Italian).
 - **Four-color highlights & notes** — anchored to *text*, not pixels: they survive
@@ -134,7 +135,7 @@ flowchart TB
     end
 
     subgraph Net["Free public endpoints · no LLM, no API keys"]
-        Providers["Google / Bing / MyMemory / LibreTranslate"]
+        Providers["Bing China / Google / Bing / MyMemory / LibreTranslate"]
         Dictionary["Free Dictionary API"]
     end
 
@@ -251,7 +252,8 @@ debug symbols are unaffected.
 ## Translation & privacy
 
 - **No LLM APIs. No API keys. No accounts.** Translation uses only free public
-  endpoints: Google, Bing/Edge, MyMemory, and an optional
+  endpoints: **Bing China** (default first hop, reachable in mainland China),
+  Google, Bing/Edge, MyMemory, and an optional
   [LibreTranslate](https://libretranslate.com/) instance you configure yourself in
   the settings panel. Word lookups use the [Free Dictionary API](https://dictionaryapi.dev/).
 - **All network requests originate in the Rust backend** (`reqwest` + rustls),
@@ -266,7 +268,7 @@ debug symbols are unaffected.
   full reading experience works offline.
 - **Graceful degradation:** 5 s timeouts, 45 s cooldown per failing source,
   automatic fallback with an explicit notice (e.g. "Google/Bing unavailable,
-  switched to MyMemory"), and a dictionary-only fallback for word lookups.
+  switched to Bing China / MyMemory"), and a dictionary-only fallback for word lookups.
 
 ## Keyboard shortcuts
 

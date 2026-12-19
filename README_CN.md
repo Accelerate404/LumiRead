@@ -46,9 +46,9 @@ LumiRead 是一款为「精读」而生的桌面 EPUB 阅读器：手边有词�
 
 - **只读 EPUB** —— EPUB 2 / EPUB 3 由纯 Rust（`zip` + `quick-xml`）按需流式解析，
   整本书不解压到磁盘；不扩展 PDF/MOBI，保持极致聚焦。
-- **划词翻译** —— 拖选单词或整句即译。免费接口（Google、Bing/Edge、MyMemory、
-  可选自托管 LibreTranslate）多源自动降级并给出明确提示；查词并行接入
-  Free Dictionary API，补充音标、发音、词性释义与例句。
+- **划词翻译** —— 拖选单词或整句即译。免费接口（**Bing 中国**优先，保障中国大陆
+  直连；其后 Google、Bing/Edge、MyMemory、可选自托管 LibreTranslate）多源自动降级
+  并给出明确提示；查词并行接入 Free Dictionary API，补充音标、发音、词性释义与例句。
 - **30 种目标语言**，源语言自动识别（法/德/西/意等拉丁语族不再误判为英语）。
 - **四色高亮 + 笔记** —— 锚定在*文本*而非像素上：跨字号、主题、单双栏、窗口尺寸
   变化依然精准贴合，重启后从数据库精确还原。
@@ -125,7 +125,7 @@ flowchart TB
     end
 
     subgraph Net["免费公共接口 · 无 LLM、无 API Key"]
-        Providers["Google / Bing / MyMemory / LibreTranslate"]
+        Providers["Bing 中国 / Google / Bing / MyMemory / LibreTranslate"]
         Dictionary["Free Dictionary API"]
     end
 
@@ -213,8 +213,8 @@ Windows 下 MSVC `D8050` 的规避项——cc-rs 编译 `ring`、`libsqlite3-sys
 
 ## 翻译与隐私
 
-- **无 LLM API、无 API Key、无账号。** 翻译仅使用免费公共接口：Google、
-  Bing/Edge、MyMemory，以及可在设置面板自行填写的
+- **无 LLM API、无 API Key、无账号。** 翻译仅使用免费公共接口：**Bing 中国**
+  （默认首选，中国大陆可直连）、Google、Bing/Edge、MyMemory，以及可在设置面板自行填写的
   [LibreTranslate](https://libretranslate.com/) 实例；查词使用
   [Free Dictionary API](https://dictionaryapi.dev/)。
 - **全部网络请求由 Rust 后端发起**（`reqwest` + rustls），同时绕过浏览器 CORS
@@ -225,7 +225,7 @@ Windows 下 MSVC `D8050` 的规避项——cc-rs 编译 `ring`、`libsqlite3-sys
   缓存，全部存于操作系统应用数据目录下的 SQLite（标识符 `com.lumiread.desktop`）。
 - **离线优先：** 缓存命中即时返回、零网络；完整阅读体验离线可用。
 - **优雅降级：** 5 秒超时、失败源 45 秒冷却、自动降级并附明确提示
-  （如「Google、Bing 暂不可用，已切换至 MyMemory」）；查词在翻译全挂时仍有
+  （如「Google、Bing 暂不可用，已切换至 Bing 中国 / MyMemory」）；查词在翻译全挂时仍有
   词典兜底。
 
 ## 快捷键
@@ -357,6 +357,10 @@ cargo test
     成功也保持单词模式）；翻译源全挂但词典命中时返回词典兜底
     （`provider = "dictionary"`）与友好提示。
   - **翻译源**：
+    - Bing 中国：`www.bing.com/translator` 页面提取 `IG`/`IID`/abuse 参数，
+      `ttranslatev3` 表单 `token=<字符串>&key=<数字>`（非 `ts`）；令牌内存缓存 50 分钟，
+      205/401/403 刷新重试；单次上限 1000 UTF-16 码元，超长按空白/标点无损分块拼接；
+      默认/auto/备用链首位，中国大陆开箱即用；
     - Google：`translate.googleapis.com/translate_a/single`，多段拼接；
     - Bing/Edge：`edge.microsoft.com/translate/auth` 临时令牌内存缓存 8 分钟 +
       `api-edge.cognitive.microsofttranslator.com`，401/403 刷新重试一次；
