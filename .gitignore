@@ -39,3 +39,6 @@ src-tauri/WixTools/
 
 # Test coverage
 coverage/
+
+# Local-only archive (machine-specific safety backups, not for publication)
+.archive/
