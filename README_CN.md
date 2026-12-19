@@ -20,23 +20,14 @@
 工作流未在 GitHub 上实际存在前，不要挂徽章 URL。
 -->
 
-<!-- 截图待补充。docs/screenshots/*.png 就位后取消注释
-     （截图清单见 docs/screenshots/README.md）。
 <p align="center">
-  <img src="docs/screenshots/shelf.png" alt="书架" width="46%" />
-  <img src="docs/screenshots/reader.png" alt="阅读器" width="46%" />
+  <img src="docs/screenshots/shelf.png" alt="书架" width="48%" />
+  <img src="docs/screenshots/reader.png" alt="阅读器" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/translate.png" alt="划词翻译" width="46%" />
-  <img src="docs/screenshots/notebook.png" alt="精读笔记本与生词本" width="46%" />
+  <img src="docs/screenshots/translate.png" alt="划词翻译" width="48%" />
+  <img src="docs/screenshots/notebook.png" alt="精读笔记本" width="48%" />
 </p>
-<p align="center">
-  <img src="docs/demo.gif" alt="演示：导入、阅读、划词、高亮" width="80%" />
-</p>
--->
-
-> 📷 **截图待补充** —— 计划截取的清单见
-> [docs/screenshots/README.md](docs/screenshots/README.md)。
 
 ---
 
@@ -89,6 +80,24 @@ LumiRead 是一款为「精读」而生的桌面 EPUB 阅读器：手边有词�
 | 平台 | Windows · macOS · Linux | 视产品而定 |
 
 *右列描述的是重型全格式阅读器套件的普遍模式，不针对任何具体产品。*
+
+## 截图
+
+<p align="center">
+  <img src="docs/screenshots/highlights.png" alt="四色高亮" width="48%" />
+  <img src="docs/screenshots/highlight-card.png" alt="高亮卡片" width="48%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/vocabulary.png" alt="生词本" width="48%" />
+  <img src="docs/screenshots/settings.png" alt="排版设置" width="48%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/dark-mode.png" alt="暗夜墨水主题" width="48%" />
+  <img src="docs/screenshots/shortcuts.png" alt="快捷键帮助" width="48%" />
+</p>
+
+<sub>四色文本高亮 · 含笔记的高亮卡片 · 带语境的生词本 · 排版面板 ·
+暗夜墨水主题 · 快捷键帮助（按 `?`）。演示书为公版《傲慢与偏见》节选。</sub>
 
 ## 系统架构
 

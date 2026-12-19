@@ -20,23 +20,14 @@
 Do not link a badge URL before the workflow actually exists on GitHub.
 -->
 
-<!-- Screenshots coming soon. Uncomment once docs/screenshots/*.png exist
-     (see docs/screenshots/README.md for the shot list).
 <p align="center">
-  <img src="docs/screenshots/shelf.png" alt="Bookshelf" width="46%" />
-  <img src="docs/screenshots/reader.png" alt="Reader" width="46%" />
+  <img src="docs/screenshots/shelf.png" alt="Bookshelf" width="48%" />
+  <img src="docs/screenshots/reader.png" alt="Reader" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/translate.png" alt="Select-to-translate" width="46%" />
-  <img src="docs/screenshots/notebook.png" alt="Notebook and vocabulary" width="46%" />
+  <img src="docs/screenshots/translate.png" alt="Select-to-translate" width="48%" />
+  <img src="docs/screenshots/notebook.png" alt="Notebook" width="48%" />
 </p>
-<p align="center">
-  <img src="docs/demo.gif" alt="Demo: import, read, translate, highlight" width="80%" />
-</p>
--->
-
-> 📷 **Screenshots coming soon** — the planned shots are listed in
-> [docs/screenshots/README.md](docs/screenshots/README.md).
 
 ---
 
@@ -96,6 +87,25 @@ translation layer, highlights & notebook) are complete — see the [roadmap](#ro
 
 *The right column describes general patterns of heavyweight, all-format reader
 suites, not any specific product.*
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/highlights.png" alt="Four-color highlights" width="48%" />
+  <img src="docs/screenshots/highlight-card.png" alt="Highlight card" width="48%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/vocabulary.png" alt="Vocabulary notebook" width="48%" />
+  <img src="docs/screenshots/settings.png" alt="Typography settings" width="48%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/dark-mode.png" alt="Ink dark theme" width="48%" />
+  <img src="docs/screenshots/shortcuts.png" alt="Keyboard shortcuts" width="48%" />
+</p>
+
+<sub>Four-color text highlights · highlight card with notes · vocabulary with context ·
+typography panel · Ink dark theme · keyboard-shortcut help (`?`). Demo book: a
+public-domain excerpt of *Pride and Prejudice*.</sub>
 
 ## Architecture
 
