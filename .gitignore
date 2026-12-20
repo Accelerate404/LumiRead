@@ -42,6 +42,9 @@ src-tauri/WixTools/
 *.AppImage
 *.dmg
 
+# Local release installer copies (build artifacts, not committed)
+release/
+
 # Test coverage
 coverage/
 
