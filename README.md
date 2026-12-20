@@ -9,16 +9,13 @@
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-555)](#getting-started)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+[![Status: prototype](https://img.shields.io/badge/status-prototype%20%C2%B7%20complete-orange)](#project-status--maintenance)
+[![Maintenance: minimal](https://img.shields.io/badge/maintenance-minimal-lightgrey)](#project-status--maintenance)
+[![CI](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml)
 
 [English](README.md) | [简体中文](README_CN.md)
 
 </div>
-
-<!-- CI badge placeholder: once the repository is public, add a real badge, e.g.
-[![CI](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml)
-Do not link a badge URL before the workflow actually exists on GitHub.
--->
 
 <p align="center">
   <img src="docs/assets/demo.gif" alt="Demo: select-to-translate with instant Chinese, theme and column switching" width="90%" />
@@ -45,16 +42,18 @@ engine, no accounts — and **no LLM APIs, by design**. Translation uses only fr
 public endpoints; everything you read and annotate stays in a local SQLite
 database.
 
-The project is at **v0.1.0**. The four core milestones (EPUB engine, reader,
-translation layer, highlights & notebook) are complete — see the [roadmap](#roadmap).
+**v0.1.0 is a complete, self-contained prototype.** All five planned milestones
+(EPUB engine, reader, translation layer, highlights & notebook, polish & release)
+are done. It is published as a finished reference implementation, not a product
+under active development.
 
-> **📌 A note on scope.** LumiRead implements only the **basic, core features** —
-> think of it as a clean starting point rather than a finished, full-featured
-> product. **If you need anything beyond what is here, you are encouraged to modify
-> and extend the project yourself with the help of AI.** The codebase is small,
-> modular and documented (see [SPEC.md](SPEC.md) and the engineering notes below),
-> so it is well suited to being adapted by you and your AI assistant to fit your own
-> needs. Contributions and forks are welcome.
+> **📌 Project status.** This repository is a **prototype that has reached its
+> intended scope**. There will be **no new major features**, and maintenance will
+> be **minimal** (occasional fixes only). **Issues and pull requests are not
+> being accepted.** You are welcome to **fork it and extend it yourself — ideally
+> with the help of AI** — to fit your own needs; the codebase is small, modular
+> and documented ([SPEC.md](SPEC.md), engineering notes below) precisely so it can
+> be adapted. See [Project status & maintenance](#project-status--maintenance).
 
 ## Features
 
@@ -210,6 +209,20 @@ flowchart TB
 | Storage | `rusqlite` (bundled SQLite) | zero external runtime dependencies |
 | Cache keys | `sha2` | SHA-256 of text + language + provider bucket |
 
+## Download
+
+Prebuilt installers for **v0.1.0** are on the
+[Releases page](https://github.com/Accelerate404/LumiRead/releases/tag/v0.1.0):
+
+| Platform | Asset |
+| --- | --- |
+| Windows | `LumiRead_0.1.0_x64-setup.exe` (NSIS) or `…_x64_en-US.msi` |
+| macOS | `LumiRead_0.1.0_universal.dmg` (Apple Silicon + Intel) |
+| Linux | `LumiRead_0.1.0_amd64.AppImage` |
+
+Builds are unsigned; Windows SmartScreen / macOS Gatekeeper may warn on first
+launch. Or [build from source](#build--run).
+
 ## Getting started
 
 ### Prerequisites
@@ -330,30 +343,38 @@ LumiRead/
 └── scripts/tauri-run.mjs       # Tauri CLI wrapper (Windows target-dir relocation)
 ```
 
-## Roadmap
+## Limitations
+
+Being a focused prototype, LumiRead deliberately does **not** do the following:
+
+- **EPUB only** — no PDF / MOBI / AZW3, and no DRM-protected books.
+- **No cloud sync / accounts** — data is local-only; move the SQLite file yourself
+  if you want it on another machine.
+- **Translation quality depends on free public endpoints** — no paid/LLM engine;
+  some language pairs fall back to a pivot language. Self-host LibreTranslate for
+  more control.
+- **No paragraph-level side-by-side bilingual view** — translation is per
+  selection (popover), not a full parallel-text mode.
+- **No plugins / theming beyond the four built-in themes.**
+
+## Project status & maintenance
+
+- **Status:** complete prototype (v0.1.0). All five planned phases are done; the
+  scope is frozen.
+- **Maintenance:** minimal — occasional bug fixes only; **no new major features**.
+- **Contributions:** **issues and pull requests are not accepted.** The repository
+  is shared as a reference implementation. **Fork freely** and adapt it (with AI
+  assistance if you like); the MIT license permits reuse.
+- **Build health:** CI (type-check, build, `cargo fmt`/`clippy`/`test`) runs on
+  every push; the release workflow builds all three platforms on a `v*` tag.
+
+Completed milestones:
 
 - [x] **Phase 1** — scaffolding, pure-Rust EPUB 2/3 engine, SQLite layer, `epub://` protocol
 - [x] **Phase 2** — bookshelf + immersive reader (paged/scroll, typography, TOC, progress)
 - [x] **Phase 3** — free multilingual translation layer + select-to-translate popover
 - [x] **Phase 4** — four-color highlights, vocabulary notebook, Markdown/Anki export
 - [x] **Phase 5** — UI polish, immersive reader chrome, release size optimization, CI/CD and bilingual docs
-- [ ] Paragraph-level bilingual side-by-side reading
-
-## Contributing
-
-Issues and pull requests are welcome. Before submitting, please make sure the
-same checks CI runs all pass:
-
-```bash
-npm run build
-cd src-tauri
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-```
-
-Please read [SPEC.md](SPEC.md) first — it defines the project's hard constraints:
-EPUB-only, no Electron, **no LLM APIs**, all network I/O in Rust, local-first data.
 
 ## License
 

@@ -9,16 +9,13 @@
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-555)](#本地开发)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#贡献)
+[![状态: 原型](https://img.shields.io/badge/状态-原型%20%C2%B7%20已完结-orange)](#项目状态与维护)
+[![维护: 极少](https://img.shields.io/badge/维护-极少-lightgrey)](#项目状态与维护)
+[![CI](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml)
 
 [English](README.md) | [简体中文](README_CN.md)
 
 </div>
-
-<!-- CI 徽章占位：仓库公开后再挂真实徽章，例如
-[![CI](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml)
-工作流未在 GitHub 上实际存在前，不要挂徽章 URL。
--->
 
 <p align="center">
   <img src="docs/assets/demo.gif" alt="演示：划词秒出中文译文、切换主题与单双栏" width="90%" />
@@ -42,13 +39,15 @@ LumiRead 是一款为「精读」而生的桌面 EPUB 阅读器：手边有词�
 不用 Electron、不捆绑浏览器内核、不需要账号——并且**从设计上严禁接入任何 LLM API**。
 翻译只走免费公共接口；你读过的书、做过的批注，全部留在本地 SQLite 里。
 
-当前版本 **v0.1.0**，四个核心阶段（EPUB 引擎、阅读器、翻译层、高亮与生词本）已完成，
-见[路线图](#路线图)。
+**v0.1.0 是一个完整、自洽的原型。** 五个规划阶段（EPUB 引擎、阅读器、翻译层、
+高亮与生词本、打磨与发布）全部完成。它作为一份「完成的参考实现」发布，而非持续
+迭代的产品。
 
-> **📌 关于范围。** LumiRead 只实现了**基础的核心功能**——把它当作一个干净的起点，
-> 而非面面俱到的成品。**如果你有这里没有的其它需求，欢迎你借助 AI 自行修改和扩展本项目。**
-> 代码体量小、模块清晰、文档齐全（见 [SPEC.md](SPEC.md) 与下方实现说明），很适合由你和你的
-> AI 助手一起按需改造。欢迎 fork 与贡献。
+> **📌 项目状态。** 本仓库是一个**已达到预期范围的原型**：**不会有新的大功能**，
+> 维护**极少**（仅偶发修复），**不再接受 Issue 与 Pull Request**。欢迎你 **fork 后
+> 借助 AI 自行修改扩展**，按需改造；代码体量小、模块清晰、文档齐全
+> （[SPEC.md](SPEC.md) 与下方实现说明），正为此而写。详见
+> [项目状态与维护](#项目状态与维护)。
 
 ## 核心特性
 
@@ -173,6 +172,20 @@ flowchart TB
 | 存储 | `rusqlite`（bundled SQLite） | 零外部运行库依赖 |
 | 缓存键 | `sha2` | 文本 + 语言 + 请求桶的 SHA-256 |
 
+## 下载
+
+**v0.1.0** 预编译安装包见
+[Releases 页](https://github.com/Accelerate404/LumiRead/releases/tag/v0.1.0)：
+
+| 平台 | 资产 |
+| --- | --- |
+| Windows | `LumiRead_0.1.0_x64-setup.exe`（NSIS）或 `…_x64_en-US.msi` |
+| macOS | `LumiRead_0.1.0_universal.dmg`（Apple Silicon + Intel） |
+| Linux | `LumiRead_0.1.0_amd64.AppImage` |
+
+安装包未签名，Windows SmartScreen / macOS Gatekeeper 首次运行可能提示。
+也可[从源码构建](#构建与运行)。
+
 ## 本地开发
 
 ### 前置要求
@@ -285,29 +298,33 @@ LumiRead/
 └── scripts/tauri-run.mjs       # Tauri CLI 包装（Windows 产物目录迁移）
 ```
 
-## 路线图
+## 局限
+
+作为聚焦的原型，LumiRead 刻意**不做**以下事情：
+
+- **仅 EPUB** —— 不支持 PDF / MOBI / AZW3，也不支持带 DRM 的书。
+- **无云同步 / 账号** —— 数据只在本机；如需换机，请自行迁移 SQLite 文件。
+- **译文质量依赖免费公共接口** —— 无付费/LLM 引擎；部分语言对会回退到中转语言。
+  可自行部署 LibreTranslate 获得更可控的质量。
+- **无段落级双语对照** —— 翻译按划选（气泡）给出，而非整页平行对照。
+- **无插件 / 四套内置主题之外的换肤。**
+
+## 项目状态与维护
+
+- **状态：** 完整原型（v0.1.0）。五个规划阶段全部完成，范围已冻结。
+- **维护：** 极少——仅偶发缺陷修复，**不做新的大功能**。
+- **贡献：** **不再接受 Issue 与 Pull Request。** 仓库作为参考实现分享；
+  欢迎 **fork 后自行改造**（可借助 AI），MIT 许可证允许复用。
+- **构建健康：** 每次 push 跑 CI（类型检查、构建、`cargo fmt`/`clippy`/`test`）；
+  `v*` Tag 触发三平台 Release 构建。
+
+已完成的阶段：
 
 - [x] **阶段一** —— 工程脚手架、纯 Rust EPUB 2/3 解析引擎、SQLite 数据层、`epub://` 协议
 - [x] **阶段二** —— 极简书架 + 沉浸式阅读器（分页/滚动、排版、目录、进度）
 - [x] **阶段三** —— 多语言免费划词翻译层 + 划词悬浮气泡
 - [x] **阶段四** —— 四色高亮批注、生词本复习、Markdown/Anki 导出
 - [x] **阶段五** —— UI 精修、沉浸式阅读 Chrome、Release 体积优化、CI/CD 与中英双语文档
-- [ ] 段落级双语对照阅读
-
-## 贡献
-
-欢迎 Issue 与 PR。提交前请确保与 CI 相同的检查全部通过：
-
-```bash
-npm run build
-cd src-tauri
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-```
-
-请先阅读 [SPEC.md](SPEC.md)——它定义了项目的红线：只支持 EPUB、禁止 Electron、
-**严禁 LLM API**、全部网络请求在 Rust 后端、数据本地优先。
 
 ## 许可证
 
