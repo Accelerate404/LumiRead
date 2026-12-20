@@ -16,17 +16,20 @@
 </div>
 
 <!-- CI 徽章占位：仓库公开后再挂真实徽章，例如
-[![CI](https://github.com/<owner>/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/LumiRead/actions/workflows/ci.yml)
+[![CI](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml)
 工作流未在 GitHub 上实际存在前，不要挂徽章 URL。
 -->
 
 <p align="center">
-  <img src="docs/screenshots/shelf.png" alt="书架" width="48%" />
-  <img src="docs/screenshots/reader.png" alt="阅读器" width="48%" />
+  <img src="docs/assets/demo.gif" alt="演示：划词秒出中文译文、切换主题与单双栏" width="90%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/translate.png" alt="划词翻译" width="48%" />
-  <img src="docs/screenshots/notebook.png" alt="精读笔记本" width="48%" />
+  <img src="docs/assets/shelf.png" alt="书架" width="48%" />
+  <img src="docs/assets/reader.png" alt="阅读器" width="48%" />
+</p>
+<p align="center">
+  <img src="docs/assets/translate.png" alt="划词翻译" width="48%" />
+  <img src="docs/assets/notebook.png" alt="精读笔记本" width="48%" />
 </p>
 
 ---
@@ -89,16 +92,16 @@ LumiRead 是一款为「精读」而生的桌面 EPUB 阅读器：手边有词�
 ## 截图
 
 <p align="center">
-  <img src="docs/screenshots/highlights.png" alt="四色高亮" width="48%" />
-  <img src="docs/screenshots/highlight-card.png" alt="高亮卡片" width="48%" />
+  <img src="docs/assets/highlights.png" alt="四色高亮" width="48%" />
+  <img src="docs/assets/highlight-card.png" alt="高亮卡片" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/vocabulary.png" alt="生词本" width="48%" />
-  <img src="docs/screenshots/settings.png" alt="排版设置" width="48%" />
+  <img src="docs/assets/vocabulary.png" alt="生词本" width="48%" />
+  <img src="docs/assets/settings.png" alt="排版设置" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/dark-mode.png" alt="暗夜墨水主题" width="48%" />
-  <img src="docs/screenshots/shortcuts.png" alt="快捷键帮助" width="48%" />
+  <img src="docs/assets/dark-mode.png" alt="暗夜墨水主题" width="48%" />
+  <img src="docs/assets/shortcuts.png" alt="快捷键帮助" width="48%" />
 </p>
 
 <sub>四色文本高亮 · 含笔记的高亮卡片 · 带语境的生词本 · 排版面板 ·
@@ -185,7 +188,7 @@ flowchart TB
 ### 构建与运行
 
 ```bash
-git clone https://github.com/<owner>/LumiRead.git
+git clone https://github.com/Accelerate404/LumiRead.git
 cd LumiRead
 npm install
 

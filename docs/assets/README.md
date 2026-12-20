@@ -1,4 +1,4 @@
-# Screenshots
+# Assets (screenshots & demo)
 
 Visual assets referenced by [README.md](../../README.md) and
 [README_CN.md](../../README_CN.md). Captured from the running app (Paper theme
@@ -7,6 +7,7 @@ public-domain excerpt of *Pride and Prejudice* (Jane Austen).
 
 | File | Content |
 | --- | --- |
+| `demo.gif` | ~10 s demo: select-to-translate with instant Chinese (Bing China), then Paper→Ink theme and single/double column switching. |
 | `shelf.png` | Bookshelf: covers with spine crease, search / sort bar, notebook & import actions. |
 | `reader.png` | Reader in paged two-column mode: serif typography, toolbar, bottom progress line. |
 | `translate.png` | Select-to-translate popover: source → target language, translation, engine switch, highlight action bar. |
@@ -18,5 +19,6 @@ public-domain excerpt of *Pride and Prejudice* (Jane Austen).
 | `dark-mode.png` | Ink (dark) theme: highlights adapt to the dark surface, text stays readable. |
 | `shortcuts.png` | Keyboard-shortcut help modal (press `?`). |
 
-A short end-to-end `demo.gif` (import → read → translate → highlight → collect)
-can be added later at `docs/demo.gif`.
+`shelf.png` and `dark-mode.png` are full-resolution (1440×900) captures; the rest
+are cropped app-frame shots. `demo.gif` is encoded at 10 fps / 1000 px wide
+(~1 MB) for fast loading on GitHub.

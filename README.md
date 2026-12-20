@@ -16,17 +16,20 @@
 </div>
 
 <!-- CI badge placeholder: once the repository is public, add a real badge, e.g.
-[![CI](https://github.com/<owner>/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/LumiRead/actions/workflows/ci.yml)
+[![CI](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml/badge.svg)](https://github.com/Accelerate404/LumiRead/actions/workflows/ci.yml)
 Do not link a badge URL before the workflow actually exists on GitHub.
 -->
 
 <p align="center">
-  <img src="docs/screenshots/shelf.png" alt="Bookshelf" width="48%" />
-  <img src="docs/screenshots/reader.png" alt="Reader" width="48%" />
+  <img src="docs/assets/demo.gif" alt="Demo: select-to-translate with instant Chinese, theme and column switching" width="90%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/translate.png" alt="Select-to-translate" width="48%" />
-  <img src="docs/screenshots/notebook.png" alt="Notebook" width="48%" />
+  <img src="docs/assets/shelf.png" alt="Bookshelf" width="48%" />
+  <img src="docs/assets/reader.png" alt="Reader" width="48%" />
+</p>
+<p align="center">
+  <img src="docs/assets/translate.png" alt="Select-to-translate" width="48%" />
+  <img src="docs/assets/notebook.png" alt="Notebook" width="48%" />
 </p>
 
 ---
@@ -100,16 +103,16 @@ suites, not any specific product.*
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/highlights.png" alt="Four-color highlights" width="48%" />
-  <img src="docs/screenshots/highlight-card.png" alt="Highlight card" width="48%" />
+  <img src="docs/assets/highlights.png" alt="Four-color highlights" width="48%" />
+  <img src="docs/assets/highlight-card.png" alt="Highlight card" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/vocabulary.png" alt="Vocabulary notebook" width="48%" />
-  <img src="docs/screenshots/settings.png" alt="Typography settings" width="48%" />
+  <img src="docs/assets/vocabulary.png" alt="Vocabulary notebook" width="48%" />
+  <img src="docs/assets/settings.png" alt="Typography settings" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/dark-mode.png" alt="Ink dark theme" width="48%" />
-  <img src="docs/screenshots/shortcuts.png" alt="Keyboard shortcuts" width="48%" />
+  <img src="docs/assets/dark-mode.png" alt="Ink dark theme" width="48%" />
+  <img src="docs/assets/shortcuts.png" alt="Keyboard shortcuts" width="48%" />
 </p>
 
 <sub>Four-color text highlights · highlight card with notes · vocabulary with context ·
@@ -224,7 +227,7 @@ flowchart TB
 ### Build & run
 
 ```bash
-git clone https://github.com/<owner>/LumiRead.git
+git clone https://github.com/Accelerate404/LumiRead.git
 cd LumiRead
 npm install
 
