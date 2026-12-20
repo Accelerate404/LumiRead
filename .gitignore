@@ -27,6 +27,11 @@ src-tauri/gen/schemas/
 *.db
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite3
+
+# Test-generated / imported EPUB copies (never commit books)
+*.epub
 
 # Tauri bundler tooling downloads (WiX for MSI packaging)
 src-tauri/WixTools/
