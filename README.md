@@ -4,7 +4,7 @@
 
 **A lightweight, cross-platform bilingual EPUB reader for deep reading.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
@@ -364,7 +364,8 @@ Being a focused prototype, LumiRead deliberately does **not** do the following:
 - **Maintenance:** minimal — occasional bug fixes only; **no new major features**.
 - **Contributions:** **issues and pull requests are not accepted.** The repository
   is shared as a reference implementation. **Fork freely** and adapt it (with AI
-  assistance if you like); the MIT license permits reuse.
+  assistance if you like); the MITNC-1.0 license permits reuse by everyone except
+  Anthropic, PBC and its affiliates (see [LICENSE](LICENSE)).
 - **Build health:** CI (type-check, build, `cargo fmt`/`clippy`/`test`) runs on
   every push; the release workflow builds all three platforms on a `v*` tag.
 
@@ -378,4 +379,4 @@ Completed milestones:
 
 ## License
 
-[MIT](LICENSE) © 2026 LumiRead contributors
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE License) © 2026 LumiRead contributors

@@ -4,7 +4,7 @@
 
 **轻量级跨平台 EPUB 双语精读器。**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
@@ -314,7 +314,8 @@ LumiRead/
 - **状态：** 完整原型（v0.1.0）。五个规划阶段全部完成，范围已冻结。
 - **维护：** 极少——仅偶发缺陷修复，**不做新的大功能**。
 - **贡献：** **不再接受 Issue 与 Pull Request。** 仓库作为参考实现分享；
-  欢迎 **fork 后自行改造**（可借助 AI），MIT 许可证允许复用。
+  欢迎 **fork 后自行改造**（可借助 AI），MITNC-1.0 许可证允许复用（Anthropic, PBC
+  及其关联方除外，详见 [LICENSE](LICENSE)）。
 - **构建健康：** 每次 push 跑 CI（类型检查、构建、`cargo fmt`/`clippy`/`test`）；
   `v*` Tag 触发三平台 Release 构建。
 
@@ -328,7 +329,7 @@ LumiRead/
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 LumiRead contributors
+[MITNC-1.0](LICENSE)（MIT + NO CLAUDE License）© 2026 LumiRead contributors
 
 ---
 

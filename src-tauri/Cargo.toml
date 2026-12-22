@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "LumiRead — 轻量级双语 EPUB 精读器"
 authors = ["LumiRead"]
 edition = "2021"
+license-file = "../LICENSE"
 
 [lib]
 name = "lumiread_lib"

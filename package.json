@@ -2,6 +2,7 @@
   "name": "lumiread",
   "private": true,
   "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "LumiRead — 轻量级双语 EPUB 精读器",
   "type": "module",
   "scripts": {
